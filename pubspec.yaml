@@ -39,7 +39,7 @@ dependencies:
   flutter_tts: 3.8.5
 
   # Notifications
-  flutter_local_notifications: ^18.0.0
+  flutter_local_notifications: ^23.0.4
 
   # Sharing
   share_plus: ^7.2.1
@@ -66,14 +66,14 @@ dependencies:
   fl_chart: ^0.66.0
 
   # Maps
-  flutter_map: ^8.3.2
+  flutter_map: ^8.4.0
   latlong2: ^0.10.1
 
   # Widgets
   home_widget: ^0.10.0
 
   # Timezone for notifications
-  timezone: ^0.10.1
+  timezone: ^0.11.2
   flutter_timezone: ^5.1.1
 
 dev_dependencies:
