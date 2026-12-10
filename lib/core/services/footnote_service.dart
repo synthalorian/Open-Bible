@@ -1,3 +1,4 @@
+import 'bible_book_resolver.dart';
 
 /// Comprehensive footnote service for providing verse footnotes and cross-references
 class FootnoteService {
@@ -1473,24 +1474,31 @@ class FootnoteService {
     });
   }
   
+  String _bookKey(String bookId) {
+    final code = resolveBibleBook(bookId)?.usfm ?? bookId.toUpperCase();
+    return code == 'SNG' ? 'SOS' : code;
+  }
+
+  String _verseKey(String bookId, int chapter, int verse) =>
+      '${_bookKey(bookId)} $chapter:$verse';
+
   /// Get footnotes for a specific verse
   List<Footnote> getFootnotes(String bookId, int chapter, int verse) {
-    final key = '${bookId.toUpperCase()} $chapter:$verse';
-    return _footnotes[key] ?? [];
+    return _footnotes[_verseKey(bookId, chapter, verse)] ?? [];
   }
   
   /// Get cross-references for a specific verse
   List<CrossReference> getCrossReferences(String bookId, int chapter, int verse) {
-    final key = '${bookId.toUpperCase()} $chapter:$verse';
-    return _crossReferences[key] ?? [];
+    return _crossReferences[_verseKey(bookId, chapter, verse)] ?? [];
   }
   
   /// Get all footnotes for a chapter
   Map<String, List<Footnote>> getChapterFootnotes(String bookId, int chapter) {
     final result = <String, List<Footnote>>{};
+    final prefix = '${_bookKey(bookId)} $chapter:';
     
     _footnotes.forEach((key, value) {
-      if (key.startsWith('${bookId.toUpperCase()} $chapter:')) {
+      if (key.startsWith(prefix)) {
         result[key] = value;
       }
     });
