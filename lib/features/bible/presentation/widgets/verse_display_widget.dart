@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/providers/app_providers.dart';
+import '../../../../core/services/footnote_service.dart';
 import '../../../../core/services/verse_storage_service.dart';
 import 'footnote_bottom_sheet.dart';
 import '../../../comparison/presentation/pages/verse_comparison_page.dart';
@@ -77,9 +78,17 @@ class _VerseDisplayWidgetState extends ConsumerState<VerseDisplayWidget> {
     final preciseHighlight = VerseStorageService.getHighlight(widget.verseId);
     final isBookmarked = ref.watch(bookmarksProvider).contains(widget.verseId);
     final note = ref.watch(notesProvider)[widget.verseId];
+    final footnoteService = ref.watch(footnoteServiceProvider);
+    final hasFootnotes = footnoteService
+        .getFootnotes(widget.bookId, widget.chapter, widget.verseNumber)
+        .any((footnote) => footnote.text.trim().isNotEmpty);
+    final hasCrossReferences = footnoteService
+        .getCrossReferences(widget.bookId, widget.chapter, widget.verseNumber)
+        .any((crossReference) => crossReference.reference.trim().isNotEmpty);
+    final hasStudyNotes = hasFootnotes || hasCrossReferences;
     
     return InkWell(
-      onTap: widget.onTap ?? _toggleFootnotes,
+      onTap: widget.onTap ?? (hasStudyNotes ? _toggleFootnotes : null),
       onLongPress: widget.onLongPress ?? () => _showVerseOptions(context),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -166,7 +175,7 @@ class _VerseDisplayWidgetState extends ConsumerState<VerseDisplayWidget> {
               ],
             ),
             // Footnotes indicator
-            if (widget.showFootnotes) ...[
+            if (widget.showFootnotes && hasStudyNotes) ...[
               const SizedBox(height: 8),
               GestureDetector(
                 onTap: _toggleFootnotes,
