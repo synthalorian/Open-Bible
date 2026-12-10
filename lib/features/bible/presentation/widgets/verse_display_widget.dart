@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/providers/app_providers.dart';
-import '../../../../core/services/footnote_service.dart';
 import '../../../../core/services/verse_storage_service.dart';
 import 'footnote_bottom_sheet.dart';
 import '../../../comparison/presentation/pages/verse_comparison_page.dart';
